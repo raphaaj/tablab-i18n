@@ -12,6 +12,8 @@ Internationalized messages for [tablab](https://github.com/raphaaj/tablab)'s fai
 
 - [Supported locales](#supported-locales)
 - [Install](#install)
+  - [Requirements](#requirements)
+  - [Loading in a browser](#loading-in-a-browser)
 - [Usage](#usage)
 - [License](#license)
 
@@ -24,10 +26,57 @@ Internationalized messages for [tablab](https://github.com/raphaaj/tablab)'s fai
 
 ## Install
 
-With [node](https://nodejs.org/en/) installed, run
+tablab-i18n works together with [tablab](https://github.com/raphaaj/tablab), so install both. With [node](https://nodejs.org/en/) installed, run
 
 ```shell
-npm install tablab-i18n
+npm install tablab-i18n tablab
+```
+
+or, with [pnpm](https://pnpm.io/),
+
+```shell
+pnpm add tablab-i18n tablab
+```
+
+### Requirements
+
+tablab-i18n supports Node 24 and later, and tablab 2.x. It is published only as an ES module, compiled to ES2022, and includes its TypeScript types.
+
+If you are upgrading from 1.0.1, use tablab 1.x, or need CommonJS, UMD or IIFE bundles, see the [changelog](CHANGELOG.md#migrating-from-101).
+
+### Loading in a browser
+
+To use tablab-i18n without a build step, load the minified bundles from a CDN. tablab-i18n imports tablab by name, so the page needs an [import map](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap) that tells the browser where to find it. Place the import map before the module script:
+
+```html
+<pre id="messages"></pre>
+
+<script type="importmap">
+  {
+    "imports": {
+      "tablab": "https://cdn.jsdelivr.net/npm/tablab@2/lib/index.es.min.mjs",
+      "tablab-i18n": "https://cdn.jsdelivr.net/npm/tablab-i18n@2/lib/index.es.min.mjs"
+    }
+  }
+</script>
+
+<script type="module">
+  import { Parser, Tab } from 'tablab';
+  import { localizePtBr } from 'tablab-i18n';
+
+  const tab = new Tab();
+  const parser = new Parser();
+
+  const writeResults = parser
+    .parseAll('0-1')
+    .map((parsedInstruction) => parsedInstruction.writeOnTab(tab));
+
+  localizePtBr(writeResults);
+
+  document.getElementById('messages').textContent = writeResults
+    .map((writeResult) => writeResult.failureMessage)
+    .join('\n');
+</script>
 ```
 
 ## Usage
@@ -39,8 +88,8 @@ A localization function is responsible for localizing a collection of write resu
 The `localize` object maps a [supported locale](#supported-locales) to its corresponding localization function. Below is an example of how the `localize` object can be used to localize a collection of write results:
 
 ```js
-const { Parser, Tab } = require('tablab');
-const { localize } = require('tablab-i18n');
+import { Parser, Tab } from 'tablab';
+import { localize } from 'tablab-i18n';
 
 const instructions = '0-1';
 
@@ -58,8 +107,8 @@ localize[locale](writeResults); // localize the failure message of all failed wr
 Below is an example of how a specific localization function can be used to localize a collection of write results:
 
 ```js
-const { Parser, Tab } = require('tablab');
-const { localizeEnUs } = require('tablab-i18n');
+import { Parser, Tab } from 'tablab';
+import { localizeEnUs } from 'tablab-i18n';
 
 const instructions = '0-1';
 
