@@ -2,8 +2,3 @@
 permissions:
   tsdown:
     skills: false
-
-# Temporary: tablab 2.0.0 is under pnpm's 24-hour release age.
-# Remove after 2027-01-02 20:01 UTC.
-minimumReleaseAgeExclude:
-  - tablab@2.0.0
