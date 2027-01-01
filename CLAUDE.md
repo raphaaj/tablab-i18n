@@ -23,6 +23,9 @@ pnpm run prettier:write      # apply formatting
 # Build
 pnpm run build               # compile via tsdown → lib/
 pnpm run validate:package    # pack, then check with publint and attw (build first)
+
+# Release (maintainer only, see docs/releasing.md)
+pnpm run release:version <v>  # bump, commit and tag; pushing the tag stages the package on npm
 ```
 
 ## Architecture
