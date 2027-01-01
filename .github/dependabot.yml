@@ -10,6 +10,9 @@ updates:
         update-types:
           - 'minor'
           - 'patch'
+        # Updated in its own pull request, which the auto-merge workflow leaves for manual review.
+        exclude-patterns:
+          - 'tsdown'
     ignore:
       # Blocked by typescript-eslint, which doesn't support TypeScript 7 yet.
       - dependency-name: 'typescript'
