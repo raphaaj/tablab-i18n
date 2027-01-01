@@ -1,4 +1,4 @@
-import { buildLocalizer, Localizer } from './helpers/build-localizer';
+import { buildLocalizer, type Localizer } from './helpers/build-localizer';
 import { failedWriteResultDescriptionTemplateProviderEnUs } from './providers/en-US/failed-write-result-description-template-provider';
 import { failedWriteResultDescriptionTemplateProviderPtBr } from './providers/pt-BR/failed-write-result-description-template-provider';
 
@@ -12,4 +12,4 @@ const localize: Record<Locale, Localizer> = {
   'pt-BR': localizePtBr,
 };
 
-export { Locale, Localizer, localize, localizeEnUs, localizePtBr };
+export { type Locale, type Localizer, localize, localizeEnUs, localizePtBr };

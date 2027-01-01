@@ -1,9 +1,9 @@
 {
   "compilerOptions": {
-    "target": "ES6",
+    "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "lib": ["ES2017"],
+    "lib": ["ES2022"],
     "declaration": true,
     "outDir": "lib",
     "strict": true,
