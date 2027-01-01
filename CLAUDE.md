@@ -1,3 +1,28 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Commands
+
+```sh
+# Install (pnpm 12)
+pnpm install                 # install dependencies
+
+# Test
+pnpm test                    # run all tests
+pnpm test <path>             # run single test file
+pnpm run test:coverage       # tests + coverage report
+
+# Lint & format
+pnpm run lint                # ESLint (src + tests)
+pnpm run lint:fix            # ESLint with auto-fix
+pnpm run prettier:check      # check formatting
+pnpm run prettier:write      # apply formatting
+
+# Build
+pnpm run build               # compile via Rollup → lib/
+```
+
 ## Agent skills
 
 ### Issue tracker

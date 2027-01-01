@@ -22,19 +22,19 @@
     "/lib"
   ],
   "scripts": {
-    "prebuild": "npm run build:clean",
+    "prebuild": "pnpm run build:clean",
     "build": "rollup -c rollup.config.js",
     "postbuild": "rimraf lib/**/",
     "build:clean": "rimraf lib",
     "test": "jest",
-    "pretest:coverage": "npm run test:clean",
+    "pretest:coverage": "pnpm run test:clean",
     "test:coverage": "jest --coverage",
     "test:clean": "rimraf coverage",
     "lint": "eslint ./src ./tests",
     "lint:fix": "eslint ./src ./tests --fix",
     "prettier:check": "prettier --check ./src ./tests",
     "prettier:write": "prettier --write ./src ./tests",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "pnpm run build"
   },
   "repository": {
     "type": "git",
@@ -49,6 +49,13 @@
     "url": "https://github.com/raphaaj/tablab-i18n/issues"
   },
   "homepage": "https://github.com/raphaaj/tablab-i18n#readme",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^12.0.0",
+      "onFail": "error"
+    }
+  },
   "devDependencies": {
     "@rollup/plugin-terser": "^1.0.0",
     "@rollup/plugin-typescript": "^12.3.0",

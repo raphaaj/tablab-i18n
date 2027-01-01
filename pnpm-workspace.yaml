@@ -1,0 +1,5 @@
+allowBuilds:
+  # The install script only runs a source build when npm_config_build_from_source is set.
+  '@parcel/watcher': false
+  # The install script only fetches a prebuilt binary that the optional dependencies already provide.
+  unrs-resolver: false
