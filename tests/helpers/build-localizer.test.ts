@@ -121,7 +121,7 @@ describe(`[${buildLocalizer.name}]`, () => {
       });
       const originalWriteResult = Object.assign({}, writeResult);
 
-      const descriptionTemplate = jest.fn(() => '');
+      const descriptionTemplate = vi.fn(() => '');
       const descriptionTemplateProvider = getTestDescriptionTemplateProvider();
       descriptionTemplateProvider[failureReasonIdentifier] = descriptionTemplate;
       const localize = buildLocalizer(descriptionTemplateProvider);
@@ -145,7 +145,7 @@ describe(`[${buildLocalizer.name}]`, () => {
       });
       const originalWriteResult = Object.assign({}, writeResult);
 
-      const descriptionTemplate = jest.fn(() => expectedFailureMessage);
+      const descriptionTemplate = vi.fn(() => expectedFailureMessage);
       const descriptionTemplateProvider = getTestDescriptionTemplateProvider();
       descriptionTemplateProvider[failureReasonIdentifier] = descriptionTemplate;
       const localize = buildLocalizer(descriptionTemplateProvider);
@@ -181,7 +181,7 @@ describe(`[${buildLocalizer.name}]`, () => {
         tab,
       });
 
-      const descriptionTemplate = jest.fn(() => expectedFailureMessage);
+      const descriptionTemplate = vi.fn(() => expectedFailureMessage);
       const descriptionTemplateProvider = getTestDescriptionTemplateProvider();
       descriptionTemplateProvider[failureReasonIdentifier] = descriptionTemplate;
       const localize = buildLocalizer(descriptionTemplateProvider);
@@ -220,7 +220,7 @@ describe(`[${buildLocalizer.name}]`, () => {
         tab,
       });
 
-      const descriptionTemplate = jest.fn(() => expectedFailureMessage);
+      const descriptionTemplate = vi.fn(() => expectedFailureMessage);
       const descriptionTemplateProvider = getTestDescriptionTemplateProvider();
       descriptionTemplateProvider[failureReasonIdentifier] = descriptionTemplate;
       const localize = buildLocalizer(descriptionTemplateProvider);
