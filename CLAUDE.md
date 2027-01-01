@@ -34,9 +34,9 @@ The package replaces the failure messages of tablab's failed write results with 
 
 - `src/index.ts`: public API. Exports `localizeEnUs`, `localizePtBr`, `localize` (a record of localizers keyed by locale), and the `Locale` and `Localizer` types.
 - `src/helpers/build-localizer.ts`: `buildLocalizer(templateProvider)` returns a `Localizer`, a function that takes write results and updates each `failureMessage` in place, including those of child results. Results that succeeded or whose failure reason is not one of tablab's `InvalidInstructionReason` values keep their message.
-- `src/providers/<locale>/`: one message template provider per locale, mapping each `InvalidInstructionReason` to a function that builds the message.
+- `src/providers/<locale>/`: one message template provider per locale, mapping each `InvalidInstructionReason` to a message, or to a function that builds one from the failure data.
 
-To add a locale, add its provider, then build its localizer in `src/index.ts` and add it to `Locale` and `localize`.
+To add a locale, add its provider, then build its localizer in `src/index.ts`, export it, and add it to `Locale` and `localize`. Cover the provider in `tests/providers/`, and list the locale in the README.
 
 ## Build output
 

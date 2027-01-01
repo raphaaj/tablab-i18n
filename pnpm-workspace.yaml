@@ -1,3 +1,4 @@
+# Deny the agent skills that tsdown bundles.
 permissions:
   tsdown:
     skills: false
